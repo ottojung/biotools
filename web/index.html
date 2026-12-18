@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Analyze FASTA sequences for evidence of hypermutation, privately in your browser.">
+  <title>Hypermutation detector · BioTools</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="./">BioTools<span class="brand-dot"></span></a>
+      <a class="source-link" href="https://github.com/ottojung/biotools" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Hypermutation<br>detector</h1>
+      <p>Analyze nucleotide sequences against a reference and download the results as a CSV.</p>
+    </section>
+
+    <section class="panel" aria-label="Configure and run the analysis">
+      <form id="analysis-form">
+        <div class="field">
+          <label class="field-label" for="fasta-file">FASTA file</label>
+          <div id="drop-zone" class="drop-zone">
+            <div class="file-symbol" aria-hidden="true">FA</div>
+            <p class="drop-title" id="file-title">Drop a FASTA file here</p>
+            <p id="file-detail" class="muted file-detail">or browse to select a file</p>
+            <input type="file" id="fasta-file" accept=".fa,.fas,.fasta,.fna,.ffn,.txt,text/plain">
+            <label class="browse-button" for="fasta-file">Choose file</label>
+            <button id="clear-file" type="button" class="text-button" hidden>Remove file</button>
+          </div>
+          <p class="field-help" id="fasta-help">The first sequence is the reference. Each remaining sequence is aligned to it independently.</p>
+        </div>
+        <div class="parameter-field">
+          <div class="parameter-copy">
+            <label class="field-label" for="alpha">Significance threshold</label>
+            <p class="field-help" id="alpha-help">Classify each evaluable sequence using the selected p-value threshold.</p>
+          </div>
+          <input type="number" id="alpha" name="alpha" min="0" max="1" step="any" value="0.05" required aria-describedby="alpha-help">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="button-primary" id="run-button" disabled>Analyze sequences</button>
+          <button type="button" class="button-secondary" id="cancel-button" hidden>Cancel</button>
+        </div>
+      </form>
+
+      <div id="status-region" role="status" aria-live="polite" aria-atomic="true" class="status-region" hidden>
+        <div id="spinner" class="spinner" hidden></div>
+        <p id="status-text"></p>
+      </div>
+      <p id="error-text" class="error-region" role="alert" hidden></p>
+      <section id="result" class="result" aria-labelledby="result-title" hidden>
+        <div>
+          <h2 id="result-title">Analysis complete</h2>
+          <p id="result-detail" class="muted"></p>
+        </div>
+        <a class="button-primary" id="download" download="hypermutation.csv">Download CSV</a>
+      </section>
+    </section>
+
+    <section class="details" aria-label="About the results">
+      <div>
+        <h2>Output format</h2>
+        <p>One row per query sequence. Sequences that cannot be evaluated have empty classification and p-value fields.</p>
+        <div class="code-sample"><code>seqid,is_hypermutated,pvalue</code></div>
+      </div>
+      <div>
+        <h2>Private by design</h2>
+        <p>Alignment and statistical analysis run locally in WebAssembly. Your FASTA file is never sent to a server.</p>
+        <p class="research-note">For research use, not clinical decision-making.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>BioTools · Hypermutation</span>
+    <a href="https://www.hiv.lanl.gov/content/sequence/HYPERMUT/hypermutv2.html" rel="noopener noreferrer">LANL Hypermut reference ↗</a>
+  </footer>
+</body>
+</html>
