@@ -1,2 +1,4 @@
+/dist/
 /target/
-/web/pkg/
+**/target/
+**/web/pkg/
