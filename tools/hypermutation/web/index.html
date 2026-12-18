@@ -34,7 +34,7 @@
             <label class="browse-button" for="fasta-file">Choose file</label>
             <button id="clear-file" type="button" class="text-button" hidden>Remove file</button>
           </div>
-          <p class="field-help" id="fasta-help">The first sequence is the reference. Each remaining sequence is aligned to it independently.</p>
+          <p class="field-help" id="fasta-help">No pre-alignment is required. The first sequence is the reference; each remaining sequence is aligned to it independently.</p>
         </div>
         <div class="parameter-field">
           <div class="parameter-copy">
@@ -63,10 +63,28 @@
       </section>
     </section>
 
+    <section class="details" aria-label="How the tool works">
+      <div>
+        <h2>How it works</h2>
+        <p>The tool takes the first FASTA sequence as the reference and performs a separate global pairwise alignment for every other sequence. You do not need to align your FASTA file beforehand. Existing alignment gaps are removed before realignment.</p>
+      </div>
+      <div>
+        <h2>Choosing your sequences</h2>
+        <p>Use closely related, homologous sequences covering the same genomic region in the same orientation, ideally from the same patient or viral population. Choose a suitable, preferably non-hypermutated reference. Highly divergent sequences, unrelated regions or poor alignments can produce misleading results.</p>
+      </div>
+      <div>
+        <h2>Statistical test</h2>
+        <p>The tool compares G-to-A substitution frequencies in APOBEC-associated sequence contexts and other contexts using a one-sided Fisher exact test. A p-value strictly below the selected significance threshold (default 0.05) is classified as hypermutated. P-values are not adjusted for multiple comparisons.</p>
+      </div>
+      <div>
+        <h2>Interpreting results</h2>
+        <p>A significant result indicates evidence of excess context-associated substitutions, not proof of their biological cause. A nonsignificant result does not establish that a sequence is intact. Results depend on the reference and alignment; equivalence with LANL Hypermut has not been established on real datasets.</p>
+      </div>
+    </section>
     <section class="details" aria-label="About the results">
       <div>
         <h2>Output format</h2>
-        <p>One row per query sequence. Sequences that cannot be evaluated have empty classification and p-value fields.</p>
+        <p>One row per query sequence, in input order, excluding the reference. Sequences that cannot be evaluated have empty classification and p-value fields.</p>
         <div class="code-sample"><code>seqid,is_hypermutated,pvalue</code></div>
       </div>
       <div>
